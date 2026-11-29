@@ -6,6 +6,7 @@
 #define CSCI1300_CS1_MISSION_H
 
 #include <string>
+#include <vector> //added
 #include "Location.h"
 using namespace std;
 
@@ -19,6 +20,7 @@ class Mission {
 public:
     Mission(string theCommands);
     bool isQuit();
+    bool missionReadFile(string filename, vector<string>& lines);
     string getStatus();
     string getCommands();
     Location& getGoal();
@@ -28,3 +30,6 @@ public:
 };
 
 #endif //CSCI1300_CS1_MISSION_H
+
+// list 
+// create a vector for storage in the private 

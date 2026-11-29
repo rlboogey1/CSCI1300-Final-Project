@@ -2,10 +2,27 @@
 // Created by William Wright on 10/28/26.
 //
 #include <iostream>
+#include <fstream> //ADDEDD
+#include <vector> //ADDED
+#include <string> //ADDED
 using namespace std;
 
 #include "Location.h"
 #include "Mission.h"
+
+bool Mission::missionReadFile(string filename, vector<string>& lines) { ///ADDED FUNCTION
+    ifstream file(filename);
+    if(!file.is_open()) {
+        return false; 
+    }
+
+    string line; 
+    while(getline(file,line)) {
+        lines.push_back(line);
+    }
+    file.close();
+    return true; 
+}
 
 Mission::Mission(string theCommands) { // Parameterized Constructor that takes the string command
     commands = theCommands;
@@ -43,3 +60,8 @@ void Mission::setGoalReached(bool successOrFailure) { // set if goal is reached
 void Mission::incrementSuccessfulCommandCount() { // Count Sucessful commands
     numSuccessfulCommands++;
 }
+
+// list
+// include fstream so I can use ifstream to read from the file
+// create a new bool function to copy file into the vector so functions from other files can read off the vector
+//added include <string> and <vector> so I can use vectors 

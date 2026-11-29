@@ -23,3 +23,5 @@ bool World::isOutOfBounds(Location& location) {
 bool World::isLocationAChargingStation(Location &location) {
     return false; // TODO
 }
+
+//going to need a print status command for this too. 

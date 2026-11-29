@@ -27,8 +27,12 @@ void WorldView::draw(Window& window) {
     // PLACEHOLDER: a triangle wanders randomly around the window so you can
     // see the program is running.
 
+    //move the triangle a little bit eaech frame 
+
+    // Pick a small random turn between -0.20 and +0.20 radians. 
+    // (rand() % 41 gives 0..40, minus 20 gives -20..20 divided by 100 gives -0.20)
     double turn = (rand() % 41 - 20) / 100.0;   // -0.20 to 0.20 radians
-    demoHeading += turn;
+    demoHeading += turn; // turn the triangle slightly
     double speed = 120;                          // pixels per second
     demoX += cos(demoHeading) * speed * window.getDeltaTime();
     demoY += sin(demoHeading) * speed * window.getDeltaTime();

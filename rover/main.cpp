@@ -9,6 +9,8 @@
 //
 
 #include <iostream>
+#include <string> //ADDED
+#include <vector> //ADDED
 using namespace std;
 
 #include "graphics/Window.h"
@@ -32,6 +34,20 @@ int main() {
     Rover rover(mars, startingLocation, Direction::EAST, 40);
 
     // TODO: load the missions from missions.txt.
+    vector<Mission> missions;
+    vector<string> lines;
+    Mission reader("");
+    
+    if(!reader.missionReadFile("missions.txt",lines)) {
+        return 1; 
+        }
+
+    for(int i = 0; i < lines.size(); i++) {
+        missions.push_back(Mission(lines[i])); 
+    }
+
+    cout << "Test " << lines.size() << " missions." << endl; 
+    //////////////////
 
     Window window(WINDOW_WIDTH, WINDOW_HEIGHT, "Rover Expedition");
     WorldView view(mars, rover);
@@ -50,3 +66,5 @@ int main() {
 
     return 0;
 }
+
+//added for loop so we can go over command. 

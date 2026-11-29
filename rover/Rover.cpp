@@ -32,7 +32,7 @@ void Rover::setPosition(Location next) {
     location = next;
 } //set rover position to the next
 
-bool Rover::turnLeft() { //turn left function
+bool Rover::turnLeft() { //turn left function 
     if (batteryLevel < TURN_COST) // returns false if there is no more battery
         return false;
     switch (heading) {
@@ -152,3 +152,8 @@ void Rover::printCommandStatus(char command, bool wasSuccessful) { //prints comm
     }
     cout << toString() << endl;
 }
+
+
+// List: 
+// include fstream 
+// 
