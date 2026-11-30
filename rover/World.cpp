@@ -15,7 +15,7 @@ using namespace std;
 World::World() {
     width = 0;
     height = 0;
-
+    
     // TODO (will need a different parameter list)
 }
 

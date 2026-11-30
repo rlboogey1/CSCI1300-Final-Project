@@ -45,7 +45,7 @@ public:
     Rover(World& mars, Location initialLocation, Direction initialHeading, int initialBatteryLevel);
 
     string toString();
-
+    int getBattery();
     void executeMission(Mission &mission);
 };
 

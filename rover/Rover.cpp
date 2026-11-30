@@ -22,11 +22,11 @@ string Rover::directionToString(Direction direction) {   //turns direction into 
 }
 
 Rover::Rover(World& mars, Location initialLocation, Direction initialHeading, int initialBatteryLevel) {
-    world = mars;
+    world = mars; 
     location = initialLocation;
     heading = initialHeading;
     batteryLevel = initialBatteryLevel; 
-} //rover parameterized constructor
+} //rover parameterized constructor : world(mars)
 
 void Rover::setPosition(Location next) {
     location = next;
@@ -155,6 +155,11 @@ void Rover::printCommandStatus(char command, bool wasSuccessful) { //prints comm
     }
     cout << toString() << endl;
 }
+
+int Rover::getBattery() {
+    return batteryLevel;
+}
+
 
 
 

@@ -27,7 +27,8 @@ using namespace std;
 
 void addSummaryLine(string filename, int row, Rover& rover, Mission& mission){
     ofstream file(filename, ios::app);
-    file << row << "," << mission.getCommands() << "," << mission.getGoal().getX() << "," << mission.getGoal().getY() << "," << mission.getSuccessfulCount()<< "," << mission.getRejectedCount() << endl;
+    file << row << "," << mission.getCommands() << "," << mission.getGoal().getX() << "," << mission.getGoal().getY() << "," << mission.getSuccessfulCount()<< "," << mission.getRejectedCount() << 
+    "," << rover.getBattery() <<endl;
     file.close();
 
 }
@@ -37,14 +38,16 @@ int main() {
     const int WINDOW_HEIGHT = 600;
 
     // TODO: load the world from world.txt.
-    World mars;
-
-    Location startingLocation{0, 10}; //starting in the top left corner
-    Rover rover(mars, startingLocation, Direction::EAST, 40);
+    World mars; 
     vector<string> lines1; 
+    if (!mars.worldReadFile("world.txt",lines1)) { // one of the bugs. Couldn't get the correct world size from world.txt
+        cout << "No World File Found." << endl;
+        return 1; 
+    }
 
+    Location startingLocation{0, 0}; //starting in the top left corner
+    Rover rover(mars, startingLocation, Direction::EAST, 40);
     
-
     // TODO: load the missions from missions.txt.
     vector<Mission> missions;
     vector<string> lines;
@@ -66,7 +69,6 @@ int main() {
         cout << "Mission Complete!" << endl;
     }
 
-    mars.worldReadFile("world.txt",lines);
 
     //////////////////
 
