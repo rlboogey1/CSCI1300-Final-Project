@@ -55,3 +55,4 @@ int Location::getX() { // getter that returns x
 int Location::getY() { // getter than returns y
     return y;
 }
+

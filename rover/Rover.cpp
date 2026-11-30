@@ -131,7 +131,7 @@ bool Rover::executeCommand(const char command) { //Executes command
     return wasSuccessful;
 }
 
-void Rover::executeMission(Mission& mission) { //executes mission
+void Rover::executeMission(Mission& mission) { //executes mission most important function
     bool goalReached = false;
     for (char command: mission.getCommands()) {
         bool successful = executeCommand(command);
@@ -156,4 +156,3 @@ void Rover::printCommandStatus(char command, bool wasSuccessful) { //prints comm
 
 // List: 
 // include fstream 
-// 

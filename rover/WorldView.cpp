@@ -73,3 +73,4 @@ void WorldView::draw(Window& window) {
     Text roverState("Rover " + rover.toString(), Point(20, 100), Color::LightGray, 1);
     roverState.draw(window);
 }
+

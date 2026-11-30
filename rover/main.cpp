@@ -30,15 +30,18 @@ int main() {
     // TODO: load the world from world.txt.
     World mars;
 
-    Location startingLocation{0, 0};
+    Location startingLocation{0, 10}; //starting in the top left corner
     Rover rover(mars, startingLocation, Direction::EAST, 40);
+    vector<string> lines1; 
+
+    
 
     // TODO: load the missions from missions.txt.
     vector<Mission> missions;
     vector<string> lines;
-    Mission reader("");
+    Mission readerMission("");
 
-    if(!reader.missionReadFile("missions.txt",lines)) { //checks if there is mission.txt file
+    if(!readerMission.missionReadFile("missions.txt",lines)) { //checks if there is mission.txt file
         return 1; 
         }
 
@@ -47,9 +50,12 @@ int main() {
     }
     cout << "Loaded " << lines.size() << " missions." << endl; 
 
-    for (int i = 0; i < missions.size(); i++) {
+    for (int i = 0; i < missions.size(); i++) { //Loop through mission and run each mission with executeMission
         rover.executeMission(missions[i]);
     }
+
+    mars.worldReadFile("world.txt",lines);
+
     //////////////////
 
     Window window(WINDOW_WIDTH, WINDOW_HEIGHT, "Rover Expedition");

@@ -7,6 +7,8 @@
 #define CSCI1300_CS1_WORLD_H
 
 #include "Location.h"
+#include <string> 
+#include <vector>
 
 // You may add, remove, or change these methods as long as you can explain why.
 
@@ -19,7 +21,7 @@ public:
 
     World();
 
-
+    bool worldReadFile(string filename, vector<string> &lines);
     bool isOutOfBounds(Location& location);
     bool isLocationAChargingStation(Location &location);
     int getWidth() { return width;}
