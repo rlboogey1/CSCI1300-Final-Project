@@ -40,7 +40,7 @@ int main() {
     // TODO: load the world from world.txt.
     World mars; 
     vector<string> lines1; 
-    if (!mars.worldReadFile("world.txt",lines1)) { // one of the bugs. Couldn't get the correct world size from world.txt
+    if (!mars.worldReadFile("world.txt")) { // one of the bugs. Couldn't get the correct world size from world.txt
         cout << "No World File Found." << endl;
         return 1; 
     }

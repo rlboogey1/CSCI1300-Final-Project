@@ -39,7 +39,7 @@ private:
 
     bool executeCommand(char command);
     void printCommandStatus(char command, bool wasSuccessful);
-
+    
 public:
     // TODO: You'll need additional member functions for this class
     Rover(World& mars, Location initialLocation, Direction initialHeading, int initialBatteryLevel);

@@ -69,8 +69,16 @@ bool Rover::turnRight() {
 bool Rover::scan() {
     if (batteryLevel < SCAN_COST) // scan area function
         return false;
-    batteryLevel -= SCAN_COST;
-    return true;
+    if (world.getCell(location) == '*'){
+        cout << "Scan found 1 new sample sites." << endl;
+        batteryLevel -= SCAN_COST;
+        return true; 
+    }
+    else {
+        cout <<"Scan found 0 new sample sites." << endl; 
+        batteryLevel -= SCAN_COST;
+        return true;
+    }
 }
 
 bool Rover::isAtLocation(Location& position) { // checks if rover is at a given position
@@ -92,9 +100,6 @@ string Rover::toString() { // returns current status
 }
 
 bool Rover::goForward() { // move forward function
-    if (batteryLevel < MOVE_COST) {
-        return false;
-    }
     Location nextPossibleLocation = location;
     switch (heading) {
         case Direction::NORTH: nextPossibleLocation.decY();   // y increases to the south
@@ -106,13 +111,22 @@ bool Rover::goForward() { // move forward function
         case Direction::WEST: nextPossibleLocation.decX();
             break;
     }
-
+    
     if (world.isOutOfBounds(nextPossibleLocation)) {
         return false; // command failed, tried to move outside world boundaries
     }
-    location = nextPossibleLocation; //replaces current location
-    batteryLevel -= MOVE_COST;
-    return true;
+    char cell = world.getCell(nextPossibleLocation);
+    int extra = world.stepCost(cell);
+    if(extra == -1){
+        return false;
+    }
+    int cost = MOVE_COST + extra; 
+    if (batteryLevel < cost) {
+        return false; 
+    }
+    location = nextPossibleLocation;
+    batteryLevel -= cost; 
+    return true;  
 }
 
 bool Rover::executeCommand(const char command) { //Executes command 

@@ -15,11 +15,11 @@ using namespace std;
 World::World() {
     width = 0;
     height = 0;
-    
+
     // TODO (will need a different parameter list)
 }
 
-bool World::worldReadFile(string filename, vector<string> &lines) { //fixed errors
+bool World::worldReadFile(string filename) { //fixed errors
     ifstream file(filename);
     if(!file.is_open()) {
         cout << "No World File found. " << endl;
@@ -30,18 +30,37 @@ bool World::worldReadFile(string filename, vector<string> &lines) { //fixed erro
     string firstLine;
     string pieces[2];
 
-    getline(file,firstLine);
-    split(firstLine,' ', pieces, 2);
-    width = stoi(pieces[0]);
+    getline(file,firstLine); //getting the first 2 lines which should be the width and height
+    split(firstLine,' ', pieces, 2); 
+    width = stoi(pieces[0]); //converts from string to int 
     height = stoi(pieces[1]);
 
-    while(getline(file,line)) {
-        lines.push_back(line);
+    while(getline(file,line)) { //creating the world. 
+        rows.push_back(line);
     }
 
 
     file.close();
     return true; 
+}
+
+char World::getCell(Location l) { //gets the cell
+    return rows.at(l.getY()).at(l.getX());
+}
+
+int World::stepCost(char cell) {
+    switch(cell){
+        case '.': // plain
+            return 0; 
+        case '~':  // sand + 2
+            return 2; 
+        case '#': // rock can't go through
+            return -1; 
+        case '*': // hidden mystery must scan
+            return 0; 
+        default: // can't go through walls
+            return -1; 
+    }
 }
 
 bool World::isOutOfBounds(Location& location) {
