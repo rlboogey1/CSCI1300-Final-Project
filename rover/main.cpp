@@ -11,6 +11,7 @@
 #include <iostream>
 #include <string> //ADDED
 #include <vector> //ADDED
+#include <fstream>
 using namespace std;
 
 #include "graphics/Window.h"
@@ -22,6 +23,14 @@ using namespace std;
 #include "Mission.h"
 #include "Rover.h"
 #include "WorldView.h"
+
+
+void addSummaryLine(string filename, int row, Rover& rover, Mission& mission){
+    ofstream file(filename, ios::app);
+    file << row << "," << mission.getCommands() << "," << mission.getGoal().getX() << "," << mission.getGoal().getY() << "," << mission.getSuccessfulCount()<< "," << mission.getRejectedCount() << endl;
+    file.close();
+
+}
 
 int main() {
     const int WINDOW_WIDTH = 900;
@@ -42,6 +51,7 @@ int main() {
     Mission readerMission("");
 
     if(!readerMission.missionReadFile("missions.txt",lines)) { //checks if there is mission.txt file
+        cout << "No Mission File Found." << endl;
         return 1; 
         }
 
@@ -52,6 +62,8 @@ int main() {
 
     for (int i = 0; i < missions.size(); i++) { //Loop through mission and run each mission with executeMission
         rover.executeMission(missions[i]);
+        addSummaryLine("mission_summary.csv",i + 1, rover, missions[i]);
+        cout << "Mission Complete!" << endl;
     }
 
     mars.worldReadFile("world.txt",lines);

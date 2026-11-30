@@ -57,9 +57,31 @@ void Mission::setGoalReached(bool successOrFailure) { // set if goal is reached
     goalReached = successOrFailure;
 }
 
+string Mission::getGoalReached(bool successOrFailure) {
+    if(successOrFailure){
+        return "Yes";
+    }
+    else {
+        return "No";
+    }
+}
+
 void Mission::incrementSuccessfulCommandCount() { // Count Sucessful commands
     numSuccessfulCommands++;
 }
+
+void Mission::incrementRejectedCommandCount() { //added
+    numRejectedCommands++;
+}
+
+int Mission::getSuccessfulCount() {
+    return numSuccessfulCommands;
+}
+
+int Mission::getRejectedCount(){
+    return numRejectedCommands;
+}
+
 
 // list
 // include fstream so I can use ifstream to read from the file

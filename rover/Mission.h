@@ -16,6 +16,7 @@ class Mission {
     string commands;
     bool goalReached = false;
     int numSuccessfulCommands = 0;
+    int numRejectedCommands = 0; 
 
 public:
     Mission(string theCommands);
@@ -27,6 +28,10 @@ public:
     void setGoal(Location& newGoal);
     void setGoalReached(bool successOrFailure);
     void incrementSuccessfulCommandCount();
+    void incrementRejectedCommandCount();
+    int getSuccessfulCount();
+    int getRejectedCount();
+    string getGoalReached(bool successOrFailure);
 };
 
 #endif //CSCI1300_CS1_MISSION_H

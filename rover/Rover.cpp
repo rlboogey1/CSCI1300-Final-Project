@@ -138,6 +138,9 @@ void Rover::executeMission(Mission& mission) { //executes mission most important
         if (successful) {
             mission.incrementSuccessfulCommandCount();
         }
+        else if (!successful) {
+            mission.incrementRejectedCommandCount();
+        }
         goalReached = goalReached || isAtLocation(mission.getGoal());
     }
     mission.setGoalReached(goalReached);
@@ -152,6 +155,7 @@ void Rover::printCommandStatus(char command, bool wasSuccessful) { //prints comm
     }
     cout << toString() << endl;
 }
+
 
 
 // List: 

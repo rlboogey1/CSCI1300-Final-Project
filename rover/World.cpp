@@ -22,6 +22,7 @@ World::World() {
 bool World::worldReadFile(string filename, vector<string> &lines) { //fixed errors
     ifstream file(filename);
     if(!file.is_open()) {
+        cout << "No World File found. " << endl;
         return false; 
     }
 
@@ -33,7 +34,6 @@ bool World::worldReadFile(string filename, vector<string> &lines) { //fixed erro
     split(firstLine,' ', pieces, 2);
     width = stoi(pieces[0]);
     height = stoi(pieces[1]);
-    cout << width << height << endl;
 
     while(getline(file,line)) {
         lines.push_back(line);
