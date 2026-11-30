@@ -37,16 +37,19 @@ int main() {
     vector<Mission> missions;
     vector<string> lines;
     Mission reader("");
-    
-    if(!reader.missionReadFile("missions.txt",lines)) {
+
+    if(!reader.missionReadFile("missions.txt",lines)) { //checks if there is mission.txt file
         return 1; 
         }
 
-    for(int i = 0; i < lines.size(); i++) {
-        missions.push_back(Mission(lines[i])); 
+    for(int i = 0; i < lines.size(); i++) { //goes through missions.txt
+        missions.push_back(Mission(lines[i])); //adds to the missions vector
     }
+    cout << "Loaded " << lines.size() << " missions." << endl; 
 
-    cout << "Test " << lines.size() << " missions." << endl; 
+    for (int i = 0; i < missions.size(); i++) {
+        rover.executeMission(missions[i]);
+    }
     //////////////////
 
     Window window(WINDOW_WIDTH, WINDOW_HEIGHT, "Rover Expedition");
