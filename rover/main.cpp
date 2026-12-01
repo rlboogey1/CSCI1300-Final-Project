@@ -34,8 +34,8 @@ void addSummaryLine(string filename, int row, Rover& rover, Mission& mission){
 }
 
 int main() {
-    const int WINDOW_WIDTH = 900;
-    const int WINDOW_HEIGHT = 600;
+    const int WINDOW_WIDTH = 1100;
+    const int WINDOW_HEIGHT = 1000;
 
     // TODO: load the world from world.txt.
     World mars; 
@@ -63,17 +63,18 @@ int main() {
     }
     cout << "Loaded " << lines.size() << " missions." << endl; 
 
+    Window window(WINDOW_WIDTH, WINDOW_HEIGHT, "Rover Expedition");
+    WorldView view(mars, rover);
+
     for (int i = 0; i < missions.size(); i++) { //Loop through mission and run each mission with executeMission
         rover.executeMission(missions[i]);
+        view.setMissionInfo(missions[i].getCommands(),i + 1, missions.size());
         addSummaryLine("mission_summary.csv",i + 1, rover, missions[i]);
         cout << "Mission Complete!" << endl;
     }
 
 
     //////////////////
-
-    Window window(WINDOW_WIDTH, WINDOW_HEIGHT, "Rover Expedition");
-    WorldView view(mars, rover);
 
     while (window.isOpen()) {
         // 1. Update: read input and change the program's state.

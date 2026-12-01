@@ -12,13 +12,21 @@ using namespace std;
 #include "graphics/Point.h"
 #include "graphics/Triangle.h"
 #include "graphics/Text.h"
+#include "graphics/Rectangle.h"
 #include "WorldView.h"
+
 
 // The part after the colon is a member initializer list. It sets world and
 // rover before the constructor body runs, which is the only way to set a
 // reference member.
 WorldView::WorldView(World& theWorld, Rover& theRover)
     : world(theWorld), rover(theRover) {
+}
+
+void WorldView::setMissionInfo(string command, int current, int total) {
+    currentCommand = command;
+    currentMission = current; 
+    totalMissions = total; 
 }
 
 void WorldView::draw(Window& window) {
@@ -28,7 +36,12 @@ void WorldView::draw(Window& window) {
     // see the program is running.
 
     //move the triangle a little bit eaech frame 
+    Rectangle panel(Point(630,20), window.getWidth() - 650, window.getHeight() - 40, Color::DarkGray); //-40 so its an even gap between the window.
+    panel.draw(window);
+    Text title("Mission " + to_string(currentMission) + " of " + to_string(totalMissions),Point(645, 35), Color::Orange, 3); // to_string turns a number into text
+    title.draw(window);
+    Text command(currentCommand, Point(645,80), Color::White, 2);
+    command.draw(window);
 
-    
 }
 

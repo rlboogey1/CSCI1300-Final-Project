@@ -21,7 +21,7 @@ public:
     // Draws one frame's worth of everything. Call it between
     // window.clear() and window.update().
     void draw(Window& window);
-
+    void setMissionInfo(string command, int currentMission, int totalMissions);
     // TODO: draw the grid, the charging stations, the goal, revealed sample
     // sites, the rover as a triangle, its path, and the status panel.
     // TODO: convert between cells and pixels: a cell to the pixel position
@@ -33,6 +33,9 @@ private:
     // WorldView.cpp).
     World& world;
     Rover& rover;
+    int currentMission = 0; 
+    int totalMissions = 0; 
+    string currentCommand; 
 
     // ---- PLACEHOLDER: delete these when you write your own draw(). ----
     // They let the default view show a triangle wandering around the

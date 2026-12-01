@@ -1,4 +1,5 @@
 mission,commands,goal_x,goal_y,successful,rejected,goal_reached,battery
+
 1,FSRFDLFFFP,0,0,8,2,25
 2,LFLFFFFRFC,0,0,7,3,14
 3,RFFRFFBXS,0,0,6,3,2
