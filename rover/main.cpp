@@ -77,6 +77,9 @@ int main() {
     Location pos; 
     Direction heading;
 
+    view.clearPath();
+    view.addToPath(rover.getLocation());
+
     while (window.isOpen()) {
         // 1. Update: read input and change the program's state.
         if (window.wasKeyPressed(Key::Escape)) {
@@ -100,7 +103,7 @@ int main() {
         else {
             char letter = cmds[commandIndex];
             bool ok = rover.executeCommand(letter);   
-
+            view.addToPath(rover.getLocation());
             string result = "command " + string(1, letter);
             if (ok) {
                 result += " succeeded";
@@ -131,6 +134,7 @@ int main() {
             else {
                 char letter = cmds[commandIndex];
                 bool ok = rover.executeCommand(letter);   
+                view.addToPath(rover.getLocation());
                 string result = "command " + string(1, letter);
                 if (ok) {
                     result += " succeeded";
@@ -159,6 +163,8 @@ int main() {
             missionIndex++;
             timer = 0; 
             cout << "Next Mission loaded" << endl;
+            view.clearPath();
+            view.addToPath(rover.getLocation());
         }
     }
     

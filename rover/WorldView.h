@@ -13,6 +13,7 @@
 #include "Rover.h"
 #include "Location.h"
 #include "Direction.h"
+#include <vector> 
 
 class WorldView {
 public:
@@ -32,6 +33,8 @@ public:
     void currentBatteryText(int battery);
     void currentXandY(int x, int y);
     void setLastResult(string result);
+    void addToPath(Location loc);
+    void clearPath();
 
 private:
     // References to main's World and Rover, not copies. A reference member
@@ -48,13 +51,8 @@ private:
     string lastResult = "";
     int currentX = 0; 
     int currentY = 0; 
+    vector <Location> path; 
 
-    // ---- PLACEHOLDER: delete these when you write your own draw(). ----
-    // They let the default view show a triangle wandering around the
-    // window, so you can tell the program is running.
-    double demoX = 450;         // center of the triangle, in pixels
-    double demoY = 300;
-    double demoHeading = 0.0;   // direction it faces, in radians (0 = right)
 };
 
 #endif //CSCI1300_CS1_WORLDVIEW_H
