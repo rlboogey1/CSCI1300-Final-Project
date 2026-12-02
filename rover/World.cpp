@@ -58,6 +58,8 @@ int World::stepCost(char cell) {
             return -1; 
         case '*': // hidden mystery must scan
             return 0; 
+        case 'C': 
+            return 0; 
         default: // can't go through walls
             return -1; 
     }
@@ -67,8 +69,14 @@ bool World::isOutOfBounds(Location& location) {
     return !location.isWithinBounds(width, height);
 }
 
-bool World::isLocationAChargingStation(Location &location) {
-    return false; // TODO
+bool World::isLocationAChargingStation(Location &location) { 
+
+    if(getCell(location) == 'C') { // made location equal to C
+        return true;
+    }
+    else {
+        return false;
+    }
 }
 
 //will create a new read function so it can read from the world.txt file.

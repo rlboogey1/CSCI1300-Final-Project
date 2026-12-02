@@ -49,6 +49,7 @@ public:
     Location getLocation();
     string getHeading();
     int getBattery();
+    bool recharge();
     
 };
 
