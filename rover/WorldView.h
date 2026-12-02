@@ -11,6 +11,7 @@
 
 #include "graphics/Window.h"
 #include "Rover.h"
+#include "Location.h"
 
 class WorldView {
 public:
@@ -26,6 +27,9 @@ public:
     // sites, the rover as a triangle, its path, and the status panel.
     // TODO: convert between cells and pixels: a cell to the pixel position
     // where it is drawn, and a mouse position to the cell under it.
+    void setNextIndex(int index);
+    void currentBatteryText(int battery);
+    void currentXandY(int x, int y);
 
 private:
     // References to main's World and Rover, not copies. A reference member
@@ -35,7 +39,12 @@ private:
     Rover& rover;
     int currentMission = 0; 
     int totalMissions = 0; 
-    string currentCommand; 
+    int nextIndex = 0; 
+    int currentBattery = 0; 
+    string currentCommands; 
+    string roverBattery;
+    int currentX = 0; 
+    int currentY = 0; 
 
     // ---- PLACEHOLDER: delete these when you write your own draw(). ----
     // They let the default view show a triangle wandering around the

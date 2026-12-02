@@ -37,16 +37,17 @@ private:
     bool charge();
     bool scan();
 
-    bool executeCommand(char command);
     void printCommandStatus(char command, bool wasSuccessful);
-    
+
 public:
     // TODO: You'll need additional member functions for this class
     Rover(World& mars, Location initialLocation, Direction initialHeading, int initialBatteryLevel);
 
     string toString();
     int getBattery();
+    bool executeCommand(char command);
     void executeMission(Mission &mission);
+    Location getLocation();
 };
 
 #endif //CSCI1300_CS1_ROVER_H

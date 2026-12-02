@@ -24,9 +24,22 @@ WorldView::WorldView(World& theWorld, Rover& theRover)
 }
 
 void WorldView::setMissionInfo(string command, int current, int total) {
-    currentCommand = command;
+    currentCommands = command;
     currentMission = current; 
     totalMissions = total; 
+}
+
+void WorldView::setNextIndex(int index) {
+    nextIndex = index;
+}
+
+void WorldView::currentBatteryText(int battery) {
+    currentBattery = battery;
+}
+
+void WorldView::currentXandY(int x, int y) {
+    currentX = x;
+    currentY = y; 
 }
 
 void WorldView::draw(Window& window) {
@@ -40,8 +53,14 @@ void WorldView::draw(Window& window) {
     panel.draw(window);
     Text title("Mission " + to_string(currentMission) + " of " + to_string(totalMissions),Point(645, 35), Color::Orange, 3); // to_string turns a number into text
     title.draw(window);
-    Text command(currentCommand, Point(645,80), Color::White, 2);
-    command.draw(window);
+    Text currentMission(currentCommands, Point(645,80), Color::White, 2); // down 45
+    currentMission.draw(window);
+    Text nextLine("Next: " + string(1, currentCommands[nextIndex]),Point(645,125),Color::White,2);
+    nextLine.draw(window);
+    Text batteryText("Battery: " + to_string(currentBattery) + " / " + "40", Point(645,200),Color::White, 2);
+    batteryText.draw(window);
+    Text coordinatesText("Position: " + rover.getLocation().toString(), Point(645,245),Color::White,2);
+    coordinatesText.draw(window);
 
 }
 

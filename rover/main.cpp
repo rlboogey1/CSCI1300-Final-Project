@@ -66,21 +66,91 @@ int main() {
     Window window(WINDOW_WIDTH, WINDOW_HEIGHT, "Rover Expedition");
     WorldView view(mars, rover);
 
-    for (int i = 0; i < missions.size(); i++) { //Loop through mission and run each mission with executeMission
-        rover.executeMission(missions[i]);
-        view.setMissionInfo(missions[i].getCommands(),i + 1, missions.size());
-        addSummaryLine("mission_summary.csv",i + 1, rover, missions[i]);
-        cout << "Mission Complete!" << endl;
-    }
-
 
     //////////////////
+
+    int missionIndex = 0; 
+    int commandIndex = 0; 
+    bool autoRun = false; 
+    double timer = 0; 
+    bool missionFinished = false; 
+    Location pos; 
 
     while (window.isOpen()) {
         // 1. Update: read input and change the program's state.
         if (window.wasKeyPressed(Key::Escape)) {
             window.close();
         }
+        
+        //for (int i = 0; i < missions.size(); i++) { //loop that runs the commands 
+            //rover.executeMission(missions[i]);
+            //view.setMissionInfo(missions[i].getCommands(),i + 1, missions.size());
+            //addSummaryLine("mission_summary.csv",i + 1, rover, missions[i]);
+            //cout << "Mission Complete!" << endl;
+    //}
+    string cmds = "";
+ 
+    if(window.wasKeyPressed(Key::Space) && missionIndex < missions.size() && !missionFinished) { //runs through one command 
+        cmds = missions[missionIndex].getCommands();
+        if(commandIndex >= cmds.size()) {
+            cout << "Mission Complete!" << endl;
+            missionFinished = true; 
+        }
+        else {
+            char letter = cmds[commandIndex];
+            rover.executeCommand(letter);   
+            commandIndex++;
+        }
+    }
+    /////// Auto Run 
+    if(window.wasKeyPressed(Key::Enter)) {
+        autoRun = true; 
+    }
+
+    if (autoRun && missionIndex < missions.size() && !missionFinished) {
+        timer +=window.getDeltaTime();
+        if (timer >= 0.3) {
+            timer = 0; 
+            cmds = missions[missionIndex].getCommands();
+            if(commandIndex >= cmds.size() ) {
+                cout <<"Mission Complete!" << endl;
+                missionFinished = true; 
+                autoRun = false; 
+            }
+            else {
+                char letter = cmds[commandIndex];
+                rover.executeCommand(letter);
+                commandIndex++;
+            }
+        }
+    }
+    ///////
+
+    if(window.wasKeyPressed('N') && missionFinished) {
+        if(missionIndex + 1 >= missions.size()) {
+            missionFinished = false; 
+            commandIndex = 0; 
+            missionIndex++;
+            timer = 0; 
+            cout << "No Missions Found." << endl;
+        }
+        else{
+            missionFinished = false; 
+            commandIndex = 0; 
+            missionIndex++;
+            timer = 0; 
+            cout << "Next Mission loaded" << endl;
+        }
+    }
+    
+    if(missionIndex < missions.size()) {
+        view.setMissionInfo(missions[missionIndex].getCommands(), missionIndex + 1, missions.size()); // the panel 
+        view.setNextIndex(commandIndex); // shows the next line
+        view.currentBatteryText(rover.getBattery());
+        view.currentXandY(pos.getX(),pos.getY());
+        
+    }
+
 
         // 2. Clear, 3. draw, 4. show.
         window.clear(Color::Black);
@@ -88,7 +158,7 @@ int main() {
         window.update();
     }
 
+
     return 0;
 }
 
-//added for loop so we can go over command. 

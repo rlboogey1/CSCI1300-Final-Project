@@ -174,7 +174,9 @@ int Rover::getBattery() {
     return batteryLevel;
 }
 
-
+Location Rover::getLocation(){
+    return location;
+}
 
 
 // List: 
