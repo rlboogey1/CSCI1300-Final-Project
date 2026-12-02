@@ -146,6 +146,8 @@ void WorldView::draw(Window& window) {
             }
         }
     }
+
+    ///the Line
     for (int i = 1; i < path.size(); i++) { //draws lines
         double x1 = gridX + path[i-1].getX() * cellSize + cellSize / 2; // center of previous cell 
         double y1 = gridY + path[i-1].getY() * cellSize + cellSize / 2; 
@@ -154,5 +156,37 @@ void WorldView::draw(Window& window) {
         Line segment(Point(x1,y1),Point(x2,y2), Color::White);
         segment.draw(window);
     }
+
+    //the triangle or rover
+    Location loc = rover.getLocation(); //current location
+    double cx = gridX + loc.getX() * cellSize + cellSize / 2; //Turn that square into a screen spot
+    double cy = gridY + loc.getY() * cellSize + cellSize / 2;
+
+    const double PI = 3.14159; 
+    double angle = 0; // no turn so 0 radians
+    string h = rover.getHeading();
+
+    if (h == "SOUTH") {
+        angle = PI / 2; //pi/2 quarter turn
+    }
+    if (h == "WEST") {
+        angle = PI; //pi half turn
+    }
+    if (h == "NORTH") {
+        angle = -PI / 2; // quarter turn the other way
+    }
+
+    double size = cellSize * 0.4;
+
+    //The tip: start at the center, then move "size " pixels in the direction it faces
+    // cos(angle) = how far across, sin(angle) = how far down
+    Point nose(cx + cos(angle) * size, cy + sin(angle) * size);
+    //back corner1: same idea, but turned 2.5 one way from the tip
+    Point backLeft(cx + cos(angle +2.5) * size,cy + sin(angle + 2.5) * size);
+    // back corner2: Turned 2.5 the other way from the tip
+    Point backRight(cx + cos(angle -2.5) * size,cy + sin(angle -2.5) * size);
+
+    Triangle roverShape(nose,backLeft,backRight, Color::Cyan);
+    roverShape.draw(window);
 
 }

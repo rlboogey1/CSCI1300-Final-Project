@@ -14,6 +14,7 @@
 #include "Location.h"
 #include "Direction.h"
 #include <vector> 
+#include <cmath> 
 
 class WorldView {
 public:
