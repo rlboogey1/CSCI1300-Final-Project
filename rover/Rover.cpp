@@ -178,6 +178,10 @@ Location Rover::getLocation(){
     return location;
 }
 
+string Rover::getHeading(){
+    return directionToString(heading);
+}
+
 
 // List: 
 // include fstream 

@@ -12,6 +12,7 @@
 #include "graphics/Window.h"
 #include "Rover.h"
 #include "Location.h"
+#include "Direction.h"
 
 class WorldView {
 public:

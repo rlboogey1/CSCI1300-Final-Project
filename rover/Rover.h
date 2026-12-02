@@ -44,10 +44,12 @@ public:
     Rover(World& mars, Location initialLocation, Direction initialHeading, int initialBatteryLevel);
 
     string toString();
-    int getBattery();
     bool executeCommand(char command);
     void executeMission(Mission &mission);
     Location getLocation();
+    string getHeading();
+    int getBattery();
+    
 };
 
 #endif //CSCI1300_CS1_ROVER_H

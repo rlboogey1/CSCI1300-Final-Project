@@ -75,6 +75,7 @@ int main() {
     double timer = 0; 
     bool missionFinished = false; 
     Location pos; 
+    Direction heading;
 
     while (window.isOpen()) {
         // 1. Update: read input and change the program's state.

@@ -14,6 +14,7 @@ using namespace std;
 #include "graphics/Text.h"
 #include "graphics/Rectangle.h"
 #include "WorldView.h"
+#include "Direction.h"
 
 
 // The part after the colon is a member initializer list. It sets world and
@@ -42,6 +43,7 @@ void WorldView::currentXandY(int x, int y) {
     currentY = y; 
 }
 
+
 void WorldView::draw(Window& window) {
     // TODO: draw everything. Replace ALL of the code below with your own.
     //
@@ -59,8 +61,24 @@ void WorldView::draw(Window& window) {
     nextLine.draw(window);
     Text batteryText("Battery: " + to_string(currentBattery) + " / " + "40", Point(645,200),Color::White, 2);
     batteryText.draw(window);
-    Text coordinatesText("Position: " + rover.getLocation().toString(), Point(645,245),Color::White,2);
+    double barX = 645; 
+    double barY = 250; 
+    double barWidth = 300; 
+    double barHeight = 20; 
+    double maxBattery = 40; 
+
+    double fraction = (double)rover.getBattery() / maxBattery;
+    double filledWidth = barWidth * fraction;
+
+    Rectangle barBack(Point(barX,barY), barWidth, barHeight,Color::LightGray);
+    barBack.draw(window);
+    Rectangle barFill(Point(barX,barY), filledWidth,barHeight,Color::Green);
+    barFill.draw(window);
+
+    Text coordinatesText("Position: " + rover.getLocation().toString(), Point(645,300),Color::White,2);
     coordinatesText.draw(window);
+    Text headingText("Heading: " + rover.getHeading(), Point(850,300),Color::White,2);
+    headingText.draw(window);
 
 }
 
