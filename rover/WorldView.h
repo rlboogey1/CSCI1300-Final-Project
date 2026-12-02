@@ -36,6 +36,8 @@ public:
     void setLastResult(string result);
     void addToPath(Location loc);
     void clearPath();
+    Location pixelToCell(Point p);
+    void setGoal(Location g);
 
 private:
     // References to main's World and Rover, not copies. A reference member
@@ -53,6 +55,13 @@ private:
     int currentX = 0; 
     int currentY = 0; 
     vector <Location> path; 
+
+    double gridX = 20; 
+    double gridY = 20; 
+    double cellSize = 1; 
+
+    Location goal = Location(0,0);
+    bool hasGoal = false; 
 
 };
 

@@ -28,7 +28,7 @@ private:
     World world;
 
     string directionToString(Direction direction);
-    bool isAtLocation(Location& position);
+
     void setPosition(Location next);
 
     bool turnLeft();
@@ -49,7 +49,8 @@ public:
     Location getLocation();
     string getHeading();
     int getBattery();
-    bool recharge();
+    bool isAtLocation(Location& position);
+
     
 };
 

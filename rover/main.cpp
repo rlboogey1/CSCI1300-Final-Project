@@ -76,6 +76,7 @@ int main() {
     bool missionFinished = false; 
     Location pos; 
     Direction heading;
+    bool goalSet = false;
 
     view.clearPath();
     view.addToPath(rover.getLocation());
@@ -98,6 +99,7 @@ int main() {
         cmds = missions[missionIndex].getCommands();
         if(commandIndex >= cmds.size()) {
             cout << "Mission Complete!" << endl;
+            cout << "Goal reached: " << missions[missionIndex].getGoalReached(missions[missionIndex].isGoalReached()) <<endl; 
             missionFinished = true; 
         }
         else {
@@ -128,6 +130,7 @@ int main() {
             cmds = missions[missionIndex].getCommands();
             if(commandIndex >= cmds.size() ) {
                 cout <<"Mission Complete!" << endl;
+                cout << "Goal reached: " << missions[missionIndex].getGoalReached(missions[missionIndex].isGoalReached()) <<endl; 
                 missionFinished = true; 
                 autoRun = false; 
             }
@@ -167,15 +170,30 @@ int main() {
             view.addToPath(rover.getLocation());
         }
     }
+
+    if(window.wasMouseClicked() && missionIndex < missions.size() && !missionFinished) {
+        Point mouse = window.getMousePosition();
+        Location clicked = view.pixelToCell(mouse);
+
+        if(!mars.isOutOfBounds(clicked) && mars.getCell(clicked) != '#') {
+            missions[missionIndex].setGoal(clicked);
+            view.setGoal(clicked);
+            cout << "Goal set to " << clicked.toString() << endl;
+            goalSet = true;
+        }
+    }
     
     if(missionIndex < missions.size()) {
         view.setMissionInfo(missions[missionIndex].getCommands(), missionIndex + 1, missions.size()); // the panel 
         view.setNextIndex(commandIndex); // shows the next line
         view.currentBatteryText(rover.getBattery());
         view.currentXandY(pos.getX(),pos.getY());
+        Location goal = missions[missionIndex].getGoal();
+        if (goalSet && rover.isAtLocation(goal)) {
+            missions[missionIndex].setGoalReached(true);
+        }
         
     }
-
 
         // 2. Clear, 3. draw, 4. show.
         window.clear(Color::Black);

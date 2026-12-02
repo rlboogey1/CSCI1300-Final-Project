@@ -32,6 +32,7 @@ public:
     int getSuccessfulCount();
     int getRejectedCount();
     string getGoalReached(bool successOrFailure);
+    bool isGoalReached();
 };
 
 #endif //CSCI1300_CS1_MISSION_H

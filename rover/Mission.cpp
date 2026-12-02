@@ -82,7 +82,9 @@ int Mission::getRejectedCount(){
     return numRejectedCommands;
 }
 
-
+bool Mission::isGoalReached() {
+    return goalReached;
+}
 
 // list
 // include fstream so I can use ifstream to read from the file

@@ -14,6 +14,7 @@ using namespace std;
 #include "graphics/Text.h"
 #include "graphics/Rectangle.h"
 #include "graphics/Line.h"
+#include "graphics/Circle.h"
 #include "WorldView.h"
 #include "Direction.h"
 #include <vector>
@@ -55,6 +56,17 @@ void WorldView::addToPath(Location loc) {
 
 void WorldView::clearPath() {
     path.clear();
+}
+
+Location WorldView::pixelToCell(Point p) {
+    int col = (p.x - gridX) / cellSize;
+    int row = (p.y - gridY) / cellSize;
+    return Location(col,row);
+}
+
+void WorldView::setGoal(Location g) {
+    goal = g; 
+    hasGoal = true;
 }
 
 
@@ -103,18 +115,25 @@ void WorldView::draw(Window& window) {
     enter.draw(window);
     Text escape("Escape: quit",Point(645,900),Color::LightGray,2);
     escape.draw(window);
-
+    string goalString;
+    if(hasGoal) {
+        goalString = "Goal: " + goal.toString();
+    }
+    else {
+        goalString = "Goal: click a cell to set it";
+    }
+    Text goalText(goalString, Point(645,160),Color::Red,2);
+    goalText.draw(window);
 
     ///////// GRID
-    double gridX = 20;  //starts at 20 pixels from the left
-    double gridY = 20;  // and 20 pixels from the top 
+    gridX = 20;  //starts at 20 pixels from the left
+    gridY = 20;  // and 20 pixels from the top 
     double gridAreaW = 590; // how much room the grid gets across
     double gridAreaH = 600; // how much room it gets down
 
     // How big each square is, so the whole map fits
     double cellW = gridAreaW / world.getWidth();
     double cellH = gridAreaH / world.getHeight();
-    double cellSize;
     if (cellW < cellH) {
         cellSize = cellW;
     }
@@ -146,8 +165,19 @@ void WorldView::draw(Window& window) {
             }
         }
     }
+    
+    //goal circle
+    if (hasGoal) {
+        double gx = gridX + goal.getX() * cellSize +cellSize / 2;
+        double gy = gridY + goal.getY() * cellSize + cellSize / 2;
+        Circle goalCircle(Point(gx,gy), cellSize * 0.4, Color::Red);
+        Circle ring(Point(gx,gy), cellSize * 0.35,Color::Transparent);
+        goalCircle.draw(window);
+        ring.draw(window);
 
-    ///the Line
+    }
+
+    ///the Line for the rover
     for (int i = 1; i < path.size(); i++) { //draws lines
         double x1 = gridX + path[i-1].getX() * cellSize + cellSize / 2; // center of previous cell 
         double y1 = gridY + path[i-1].getY() * cellSize + cellSize / 2; 
@@ -177,7 +207,8 @@ void WorldView::draw(Window& window) {
     }
 
     double size = cellSize * 0.4;
-
+    
+    //drawing the rover
     //The tip: start at the center, then move "size " pixels in the direction it faces
     // cos(angle) = how far across, sin(angle) = how far down
     Point nose(cx + cos(angle) * size, cy + sin(angle) * size);
@@ -189,4 +220,5 @@ void WorldView::draw(Window& window) {
     Triangle roverShape(nose,backLeft,backRight, Color::Cyan);
     roverShape.draw(window);
 
+    
 }
