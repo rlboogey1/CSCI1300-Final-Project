@@ -43,6 +43,10 @@ void WorldView::currentXandY(int x, int y) {
     currentY = y; 
 }
 
+void WorldView::setLastResult(string result) {
+    lastResult = result;
+}
+
 
 void WorldView::draw(Window& window) {
     // TODO: draw everything. Replace ALL of the code below with your own.
@@ -79,6 +83,16 @@ void WorldView::draw(Window& window) {
     coordinatesText.draw(window);
     Text headingText("Heading: " + rover.getHeading(), Point(850,300),Color::White,2);
     headingText.draw(window);
+    Text lastCommand("Last command: ", Point(645,400),Color::LightGray, 2);
+    lastCommand.draw(window);
+    Text commandSorR(lastResult,Point(645,435),Color::White,2);
+    commandSorR.draw(window);
+    Text space("Space: run the next command", Point(645,500),Color::Yellow,2);
+    space.draw(window);
+    Text enter("enter: run the rest", Point(645,525),Color::Yellow,2);
+    enter.draw(window);
+    Text escape("Escape: quit",Point(645,900),Color::LightGray,2);
+    escape.draw(window);
 
 }
 

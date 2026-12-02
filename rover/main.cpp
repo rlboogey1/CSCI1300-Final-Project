@@ -99,9 +99,19 @@ int main() {
         }
         else {
             char letter = cmds[commandIndex];
-            rover.executeCommand(letter);   
+            bool ok = rover.executeCommand(letter);   
+
+            string result = "command " + string(1, letter);
+            if (ok) {
+                result += " succeeded";
+            }
+            else {
+                result += " rejected";
+            }
             commandIndex++;
+            view.setLastResult(result);
         }
+        
     }
     /////// Auto Run 
     if(window.wasKeyPressed(Key::Enter)) {
@@ -120,8 +130,16 @@ int main() {
             }
             else {
                 char letter = cmds[commandIndex];
-                rover.executeCommand(letter);
+                bool ok = rover.executeCommand(letter);   
+                string result = "command " + string(1, letter);
+                if (ok) {
+                    result += " succeeded";
+                }
+                else {
+                    result += " rejected";
+                }
                 commandIndex++;
+                view.setLastResult(result);
             }
         }
     }

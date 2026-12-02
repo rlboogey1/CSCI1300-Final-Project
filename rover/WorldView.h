@@ -31,6 +31,7 @@ public:
     void setNextIndex(int index);
     void currentBatteryText(int battery);
     void currentXandY(int x, int y);
+    void setLastResult(string result);
 
 private:
     // References to main's World and Rover, not copies. A reference member
@@ -44,6 +45,7 @@ private:
     int currentBattery = 0; 
     string currentCommands; 
     string roverBattery;
+    string lastResult = "";
     int currentX = 0; 
     int currentY = 0; 
 
