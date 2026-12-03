@@ -34,6 +34,44 @@ void check(bool condition, string description) {
     }
 }
 
+void testRockBlocks() {
+    World w; 
+    w.worldReadFile("test_world.txt");
+    Rover r(w,Location(0,0),Direction::EAST,40);
+
+    int batteryBefore = r.getBattery();
+    Location placeBefore = r.getLocation();
+
+    bool ok = r.executeCommand('F');
+    check(!ok && r.getBattery() == batteryBefore && r.isAtLocation(placeBefore), "moving into rock is rejeceted");
+}
+
+void testSandCostExtra() {
+    World w; 
+    w.worldReadFile("test_world.txt");
+    Rover r(w,Location(0,0),Direction::SOUTH,40);
+
+    int batteryBefore = r.getBattery();
+    Location sandSpot(0,1);
+    bool ok = r.executeCommand('F');
+
+    check(ok && r.isAtLocation(sandSpot), "rover moves onto sand");
+    check(r.getBattery() == batteryBefore - 4, "sand costs the right battery");
+}
+
+
+void testUnknownCommand() { //tests unknown commands
+    World w; 
+    Rover r(w, Location(0,0), Direction::EAST,40);
+    
+    int batteryBefore = r.getBattery();
+    Location placeBefore = r.getLocation();
+
+    bool ok = r.executeCommand('Z');
+
+    check(!ok && r.getBattery() == batteryBefore && r.isAtLocation(placeBefore),"unknown command rejected");
+}
+
 void testLocation() {
     Location a(2, 3);
     Location b(2, 3);
@@ -62,6 +100,9 @@ int main() {
 
     // TODO: add your tests here. The project description lists the
     // tests you must include.
+    testUnknownCommand();
+    testRockBlocks();
+    testSandCostExtra();
 
     cout << endl << testsPassed << " passed, " << testsFailed << " failed." << endl;
     return 0;

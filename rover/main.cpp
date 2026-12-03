@@ -24,12 +24,19 @@ using namespace std;
 #include "Rover.h"
 #include "WorldView.h"
 
-
 void addSummaryLine(string filename, int row, Rover& rover, Mission& mission){
-    ofstream file(filename, ios::app);
-    file << row << "," << mission.getCommands() << "," << mission.getGoal().getX() << "," << mission.getGoal().getY() << "," << mission.getSuccessfulCount()<< "," << mission.getRejectedCount() << 
-    "," << rover.getBattery() <<endl;
-    file.close();
+    ofstream out(filename, ios::app);
+    out << row << ","
+        << mission.getCommands() << ","
+        << mission.getGoal().getX() << ","
+        << mission.getGoal().getY() << ","
+        << mission.getSuccessfulCount() << ","
+        << mission.getRejectedCount() << ","
+        << mission.getGoalReached(mission.isGoalReached()) << ","
+        << rover.getBattery()
+        << endl;
+
+    out.close();
 
 }
 
@@ -81,6 +88,10 @@ int main() {
     view.clearPath();
     view.addToPath(rover.getLocation());
 
+    ofstream header("mission_summary.csv");
+    header << "mission,commands,goal_x,goal_y,successful,rejected,goal_reached,battery" << endl; 
+    header.close();
+
     while (window.isOpen()) {
         // 1. Update: read input and change the program's state.
         if (window.wasKeyPressed(Key::Escape)) {
@@ -93,46 +104,16 @@ int main() {
             //addSummaryLine("mission_summary.csv",i + 1, rover, missions[i]);
             //cout << "Mission Complete!" << endl;
     //}
-    string cmds = "";
- 
-    if(window.wasKeyPressed(Key::Space) && missionIndex < missions.size() && !missionFinished) { //runs through one command 
-        cmds = missions[missionIndex].getCommands();
-        if(commandIndex >= cmds.size()) {
-            cout << "Mission Complete!" << endl;
-            cout << "Goal reached: " << missions[missionIndex].getGoalReached(missions[missionIndex].isGoalReached()) <<endl; 
-            missionFinished = true; 
-        }
-        else {
-            char letter = cmds[commandIndex];
-            bool ok = rover.executeCommand(letter);   
-            view.addToPath(rover.getLocation());
-            string result = "command " + string(1, letter);
-            if (ok) {
-                result += " succeeded";
-            }
-            else {
-                result += " rejected";
-            }
-            commandIndex++;
-            view.setLastResult(result);
-        }
-        
-    }
-    /////// Auto Run 
-    if(window.wasKeyPressed(Key::Enter)) {
-        autoRun = true; 
-    }
 
-    if (autoRun && missionIndex < missions.size() && !missionFinished) {
-        timer +=window.getDeltaTime();
-        if (timer >= 0.3) {
-            timer = 0; 
+        
+        string cmds = "";
+    
+        if(window.wasKeyPressed(Key::Space) && missionIndex < missions.size() && !missionFinished) { //runs through one command 
             cmds = missions[missionIndex].getCommands();
-            if(commandIndex >= cmds.size() ) {
-                cout <<"Mission Complete!" << endl;
+            if(commandIndex >= cmds.size()) {
+                cout << "Mission Complete!" << endl;
                 cout << "Goal reached: " << missions[missionIndex].getGoalReached(missions[missionIndex].isGoalReached()) <<endl; 
                 missionFinished = true; 
-                autoRun = false; 
             }
             else {
                 char letter = cmds[commandIndex];
@@ -148,58 +129,91 @@ int main() {
                 commandIndex++;
                 view.setLastResult(result);
             }
+            
         }
-    }
-    ///////
+        /////// Auto Run 
+        if(window.wasKeyPressed(Key::Enter)) {
+            autoRun = true; 
+        }
 
-    if(window.wasKeyPressed('N') && missionFinished) {
-        if(missionIndex + 1 >= missions.size()) {
-            missionFinished = false; 
-            commandIndex = 0; 
-            missionIndex++;
-            timer = 0; 
-            cout << "No Missions Found." << endl;
+        if (autoRun && missionIndex < missions.size() && !missionFinished) {
+            timer +=window.getDeltaTime();
+            if (timer >= 0.3) {
+                timer = 0; 
+                cmds = missions[missionIndex].getCommands();
+                if(commandIndex >= cmds.size() ) {
+                    cout <<"Mission Complete!" << endl;
+                    cout << "Goal reached: " << missions[missionIndex].getGoalReached(missions[missionIndex].isGoalReached()) <<endl; 
+                    missionFinished = true; 
+                    autoRun = false; 
+                }
+                else {
+                    char letter = cmds[commandIndex];
+                    bool ok = rover.executeCommand(letter);   
+                    view.addToPath(rover.getLocation());
+                    string result = "command " + string(1, letter);
+                    if (ok) {
+                        result += " succeeded";
+                    }
+                    else {
+                        result += " rejected";
+                    }
+                    commandIndex++;
+                    view.setLastResult(result);
+                }
+            }
         }
-        else{
-            missionFinished = false; 
-            commandIndex = 0; 
-            missionIndex++;
-            timer = 0; 
-            cout << "Next Mission loaded" << endl;
-            view.clearPath();
-            view.addToPath(rover.getLocation());
-        }
-    }
+        ///////
 
-    if(window.wasMouseClicked() && missionIndex < missions.size() && !missionFinished) {
-        Point mouse = window.getMousePosition();
-        Location clicked = view.pixelToCell(mouse);
-
-        if(!mars.isOutOfBounds(clicked) && mars.getCell(clicked) != '#') {
-            missions[missionIndex].setGoal(clicked);
-            view.setGoal(clicked);
-            cout << "Goal set to " << clicked.toString() << endl;
-            goalSet = true;
+        if(window.wasKeyPressed('N') && missionFinished) {
+            addSummaryLine("mission_summary.csv", missionIndex + 1, rover, missions[missionIndex]); 
+            if(missionIndex + 1 >= missions.size()) {
+                missionFinished = false; 
+                commandIndex = 0; 
+                missionIndex++;
+                timer = 0; 
+                cout << "No Missions Found." << endl;
+            }
+            else{
+                missionFinished = false; 
+                commandIndex = 0; 
+                missionIndex++;
+                timer = 0; 
+                cout << "Next Mission loaded" << endl;
+                view.clearPath();
+                view.addToPath(rover.getLocation());
+            }
         }
-    }
-    
-    if(missionIndex < missions.size()) {
-        view.setMissionInfo(missions[missionIndex].getCommands(), missionIndex + 1, missions.size()); // the panel 
-        view.setNextIndex(commandIndex); // shows the next line
-        view.currentBatteryText(rover.getBattery());
-        view.currentXandY(pos.getX(),pos.getY());
-        Location goal = missions[missionIndex].getGoal();
-        if (goalSet && rover.isAtLocation(goal)) {
-            missions[missionIndex].setGoalReached(true);
+
+        if(window.wasMouseClicked() && missionIndex < missions.size() && !missionFinished) {
+            Point mouse = window.getMousePosition();
+            Location clicked = view.pixelToCell(mouse);
+
+            if(!mars.isOutOfBounds(clicked) && mars.getCell(clicked) != '#') {
+                missions[missionIndex].setGoal(clicked);
+                view.setGoal(clicked);
+                cout << "Goal set to " << clicked.toString() << endl;
+                goalSet = true;
+            }
         }
         
-    }
+        if(missionIndex < missions.size()) {
+            view.setMissionInfo(missions[missionIndex].getCommands(), missionIndex + 1, missions.size()); // the panel 
+            view.setNextIndex(commandIndex); // shows the next line
+            view.currentBatteryText(rover.getBattery());
+            view.currentXandY(pos.getX(),pos.getY());
+            Location goal = missions[missionIndex].getGoal();
+            if (goalSet && rover.isAtLocation(goal)) {
+                missions[missionIndex].setGoalReached(true);
+            }
+            
+        }
 
-        // 2. Clear, 3. draw, 4. show.
-        window.clear(Color::Black);
-        view.draw(window);
-        window.update();
-    }
+            // 2. Clear, 3. draw, 4. show.
+            window.clear(Color::Black);
+            view.draw(window);
+            window.update();
+        }
 
 
     return 0;
